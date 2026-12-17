@@ -1,0 +1,27 @@
+# AmbientWeather.net API
+
+> Read-only access to a user's Ambient Weather stations: latest readings, past data, and live updates. These docs are the official and complete reference.
+
+Key facts:
+
+- REST base URL: `https://rt.ambientweather.net/v1`. Realtime (Socket.IO, not plain WebSocket): `https://rt2.ambientweather.net/?api=1&applicationKey=...`
+- Every REST request needs two query parameters: `applicationKey` (identifies the app) and `apiKey` (one user's data). Users create both at https://ambientweather.net/account. They are not interchangeable.
+- Rate limits: 1 request/second per `apiKey`, 3 requests/second per `applicationKey`. Over the limit returns 429. Don't send requests in parallel for one `apiKey`.
+- There are two REST endpoints: `GET /devices` and `GET /devices/{macAddress}` (optional `endDate`, `limit`; at most 288 records and 24 hours per request, newest first).
+- Every data field is optional, because it depends on the station's sensors. Units are fixed: ºF, mph, inches, inHg.
+- `hourlyrainin` is a rain rate, not the total for the last hour.
+- Battery fields: 1 is OK and 0 is low for most sensors, but it's reversed for `batt_lightning` and `batleak1...batleak4`.
+
+## Docs
+
+- [README](https://raw.githubusercontent.com/ambient-weather/api-docs/master/README.md): getting keys, quick start, rate limits, helper libraries
+- [REST API](https://raw.githubusercontent.com/ambient-weather/api-docs/master/docs/rest-api.md): endpoints, parameters, paging through past data, errors
+- [Realtime API](https://raw.githubusercontent.com/ambient-weather/api-docs/master/docs/realtime-api.md): connecting, commands, events
+- [Device data fields](https://raw.githubusercontent.com/ambient-weather/api-docs/master/docs/device-data.md): every field, with units
+- [OpenAPI file](https://raw.githubusercontent.com/ambient-weather/api-docs/master/openapi.yaml): the REST API in OpenAPI 3.1
+
+## Examples
+
+- [latest.mjs](https://raw.githubusercontent.com/ambient-weather/api-docs/master/examples/latest.mjs): latest readings, Node.js 18+
+- [history.py](https://raw.githubusercontent.com/ambient-weather/api-docs/master/examples/history.py): several days of past data as CSV, Python 3
+- [realtime.mjs](https://raw.githubusercontent.com/ambient-weather/api-docs/master/examples/realtime.mjs): live readings, Node.js 18+
